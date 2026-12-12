@@ -1,18 +1,18 @@
 {
- "version": "1.5.1",
- "notes": "متابعة مباشرة لصاحب المحل من التلفون عن طريق الإنترنت (الإعدادات ← المتابعة من التلفون).",
+ "version": "1.5.2",
+ "notes": "وحدات التعبئة: الصنف يتباع بالحبة أو بالكيس/الكرتون، ولكل تعبئة سعرها وباركودها، والشراء بالكيس أو الكرتون.",
  "files": {
   "x64": {
-   "name": "Mizan-Setup-1.5.1.exe",
-   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-1.5.1.exe",
-   "size": 83936175,
-   "sha": "910e0f39a6370de00992e42f21d8e6865988a5bc14210df8c0406c593b233ca7"
+   "name": "Mizan-Setup-1.5.2.exe",
+   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-1.5.2.exe",
+   "size": 83919609,
+   "sha": "7377e24afa551b36cefa7af30989ce73d81109643fd7c24cdd142bc4e5bf50b3"
   },
   "Win7": {
-   "name": "Mizan-Setup-Win7-1.5.1.exe",
-   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-Win7-1.5.1.exe",
-   "size": 68369215,
-   "sha": "5bf8c6b120ff2f280dd432bb38941c2a426b895529db5c0b4961b9dda22c4be0"
+   "name": "Mizan-Setup-Win7-1.5.2.exe",
+   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-Win7-1.5.2.exe",
+   "size": 68394866,
+   "sha": "bfc60a20ffb8cb0510d04c6eb45a6bf19d0b6692ed26477dbb56abae68432b83"
   }
  }
 }
