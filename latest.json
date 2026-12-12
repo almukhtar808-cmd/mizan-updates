@@ -1,18 +1,18 @@
 {
- "version": "1.5.3",
- "notes": "إصلاح: ما تنطبع فاتورة فاضية لو انضغط Enter مرتين، وتقليل الورق الفاضي في الطباعة.",
+ "version": "1.5.4",
+ "notes": "إصلاح طباعة الفاتورة (كانت تطلع ورقة فاضية).",
  "files": {
   "x64": {
-   "name": "Mizan-Setup-1.5.3.exe",
-   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-1.5.3.exe",
-   "size": 83907108,
-   "sha": "bf38f3994fd8d7e5dbf099179ce43376f04f6621408c055c27a1e6e2a90eefa1"
+   "name": "Mizan-Setup-1.5.4.exe",
+   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-1.5.4.exe",
+   "size": 83910386,
+   "sha": "b6843324762d9067da66c926070ff84fe062c183a71088129e624f51beb4adcb"
   },
   "Win7": {
-   "name": "Mizan-Setup-Win7-1.5.3.exe",
-   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-Win7-1.5.3.exe",
-   "size": 68379853,
-   "sha": "6e8d8e6e5411aaf2df45641763b7c5fe4068c2fcf29ba32672d186b494581693"
+   "name": "Mizan-Setup-Win7-1.5.4.exe",
+   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-Win7-1.5.4.exe",
+   "size": 68385669,
+   "sha": "7b442f1d2e492a202aea576a0cc4327404d394e2811ec4ab4c0e13c0068aebb8"
   }
  }
 }
