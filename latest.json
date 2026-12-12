@@ -1,18 +1,18 @@
 {
- "version": "1.4.1",
- "notes": "سندات صرف للموردين وكشف حساب، إحصائيات المخزون وحركة الأصناف، مسح البيانات بموافقة.",
+ "version": "1.4.2",
+ "notes": "استرجاع الدخول إذا نسيت اسم المستخدم أو الرقم السري، سندات صرف للموردين، إحصائيات المخزون.",
  "files": {
   "x64": {
-   "name": "Mizan-Setup-1.4.1.exe",
-   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-1.4.1.exe",
-   "size": 83922490,
-   "sha": "62e017d70d1d3156ea40d4daba44bcdae6ee17ec61c28b4c5a387be6b5dd70bf"
+   "name": "Mizan-Setup-1.4.2.exe",
+   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-1.4.2.exe",
+   "size": 83879539,
+   "sha": "ae719c664307197a0c9ef39a79db08a40ede5a2ebc950ce52caf3aebbb45e4a4"
   },
   "Win7": {
-   "name": "Mizan-Setup-Win7-1.4.1.exe",
-   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-Win7-1.4.1.exe",
-   "size": 68375937,
-   "sha": "bb92975aee2b0e5ef325b1976d7442e6e82b4fbe58ae52927d22428b2d65c88e"
+   "name": "Mizan-Setup-Win7-1.4.2.exe",
+   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-Win7-1.4.2.exe",
+   "size": 68364671,
+   "sha": "a8a048282f0162ac59478f2148a4174e8730ca03e66bd679a97451425431c481"
   }
  }
 }
