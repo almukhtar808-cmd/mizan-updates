@@ -1,18 +1,18 @@
 {
- "version": "1.5.0",
- "notes": "رقم التواصل في شاشة الدخول، وتقرير لصاحب المحل يفتحه من التلفون (المبيعات والأرباح والمخزون والديون).",
+ "version": "1.5.1",
+ "notes": "متابعة مباشرة لصاحب المحل من التلفون عن طريق الإنترنت (الإعدادات ← المتابعة من التلفون).",
  "files": {
   "x64": {
-   "name": "Mizan-Setup-1.5.0.exe",
-   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-1.5.0.exe",
-   "size": 83934225,
-   "sha": "977675dfae8ceedaa041df9d6544b758ab9ca23eefcec5cc6b17f6159f9458c7"
+   "name": "Mizan-Setup-1.5.1.exe",
+   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-1.5.1.exe",
+   "size": 83936175,
+   "sha": "910e0f39a6370de00992e42f21d8e6865988a5bc14210df8c0406c593b233ca7"
   },
   "Win7": {
-   "name": "Mizan-Setup-Win7-1.5.0.exe",
-   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-Win7-1.5.0.exe",
-   "size": 68384096,
-   "sha": "1c83d82de9bec08558677315ef4216c2b868a5515b1e58e35e8e9d7278982f59"
+   "name": "Mizan-Setup-Win7-1.5.1.exe",
+   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-Win7-1.5.1.exe",
+   "size": 68369215,
+   "sha": "5bf8c6b120ff2f280dd432bb38941c2a426b895529db5c0b4961b9dda22c4be0"
   }
  }
 }

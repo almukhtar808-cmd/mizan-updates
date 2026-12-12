@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#13254a"><title>ميزان — متابعة المحل</title>
+<style>
+:root{--bg:#eef1f6;--card:#fff;--ink:#111827;--mute:#5b6576;--line:#dde2ea;--navy:#13254a;--yel:#ffd60a;--grn:#16a34a;--red:#dc2626}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1220;--card:#141c2e;--ink:#e8ecf4;--mute:#94a0b6;--line:#24304a}}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Tahoma,system-ui,sans-serif}
+header{background:var(--navy);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:3}header b{font-size:20px}header small{display:block;color:#c9d4ea;font-size:13px}
+main{max-width:720px;margin:auto;padding:12px 14px 40px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:18px;margin:0 0 8px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.stat small{display:block;color:var(--mute);font-size:13px}.stat strong{font-size:24px}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:start}th{color:var(--mute);font-weight:700}td.n,th.n{text-align:end}
+.low{color:var(--red);font-weight:700}input{width:100%;font:inherit;font-size:18px;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:48px;background:var(--card);color:inherit}
+.btn{border:0;border-radius:10px;padding:12px 16px;min-height:48px;font:inherit;font-weight:700;background:var(--grn);color:#fff;width:100%;cursor:pointer}.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.err{color:var(--red);min-height:1.4em}.v{display:none}.v.on{display:block}.bars div{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:14px}.bars i{display:block;height:12px;background:var(--grn);border-radius:4px}
+#q{font-size:16px;min-height:44px;padding:8px 12px;margin-bottom:8px}
+</style></head><body>
+<header><b id="hName">ميزان — متابعة المحل</b><small id="hUp"></small></header>
+<main>
+<div id="login" class="card" style="display:none"><h2>ادخل رمز المحل</h2>
+  <p style="color:var(--mute);margin-top:0;font-size:14px">تلقى رمز المحل والرقم السري في ميزان: الإعدادات ← المتابعة من التلفون.</p>
+  <label>رمز المحل</label><input id="sid" class="num" dir="ltr" autocomplete="off">
+  <label style="display:block;margin-top:10px">الرقم السري للمتابعة</label><input id="pin" type="password" inputmode="numeric" dir="ltr">
+  <button class="btn" id="go" style="margin-top:12px">افتح</button><p class="err" id="err"></p></div>
+<div id="app" style="display:none">
+  <div class="tabs" id="tabs"><button data-t="sum" class="on">الملخص</button><button data-t="stock">المخزون</button><button data-t="items">الأصناف</button><button data-t="acc">الحسابات</button></div>
+  <div class="v on" id="t-sum"><div class="stats" id="kpi"></div><div class="card"><h2>مبيعات آخر 7 أيام</h2><div class="bars" id="days"></div></div><div class="card"><h2>أصناف قربت تخلص</h2><table><tbody id="lowT"></tbody></table></div></div>
+  <div class="v" id="t-stock"><div class="card"><input id="q" placeholder="بحث عن صنف"><table><thead><tr><th>الصنف</th><th class="n">المتبقي</th><th class="n">السعر</th></tr></thead><tbody id="stockT"></tbody></table></div></div>
+  <div class="v" id="t-items"><div class="card"><h2>الأكثر مبيعاً هالشهر</h2><table><thead><tr><th>الصنف</th><th class="n">الكمية</th><th class="n">المبيعات</th><th class="n">الربح</th></tr></thead><tbody id="topT"></tbody></table></div></div>
+  <div class="v" id="t-acc"><div class="card"><h2>الأرباح والخسائر — هالشهر</h2><table><tbody id="plT"></tbody></table></div><div class="card"><h2>ديون العملاء</h2><table><tbody id="custT"></tbody></table></div><div class="card"><h2>المستحق للموردين</h2><table><tbody id="supT"></tbody></table></div><div class="card"><h2>آخر إغلاقات الحساب</h2><table><tbody id="shT"></tbody></table></div></div>
+  <p style="text-align:center;color:var(--mute);font-size:13px" id="foot"></p>
+</div>
+</main>
+<script id="embedded" type="application/json"></script>
+<script>
+{
+const FB={apiKey:'AIzaSyDXbFm_NqkWKJkK0x0zL7YT8rEKXgpoyCA',project:'mizan-owner'};
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null;try{const t=$('#embedded').textContent;if(t&&t[0]==='{')D=JSON.parse(t)}catch(e){}
+const m=n=>(+n||0).toFixed(D&&D.dec||3);
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function keyFor(pin,sid){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:new TextEncoder().encode('mizan|'+sid),iterations:150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])}
+async function load(sid,pin){
+  const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents/shops/${encodeURIComponent(sid)}?key=${FB.apiKey}`);
+  if(r.status===404)throw new Error('ما لقيت محل بهالرمز');if(!r.ok)throw new Error('ما قدرت أوصل للبيانات ('+r.status+')');
+  const j=await r.json();const blob=b64d(j.fields.data.stringValue);
+  const k=await keyFor(pin,sid);let pt;try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:blob.slice(0,12)},k,blob.slice(12))}catch(e){throw new Error('الرقم السري غلط')}
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function render(){
+  $('#login').style.display='none';$('#app').style.display='block';
+  $('#hName').textContent=D.shop||'ميزان';const up=new Date(D.at);$('#hUp').textContent='آخر تحديث: '+up.toLocaleString('ar-OM',{dateStyle:'medium',timeStyle:'short'});
+  const k=D.kpi;$('#kpi').innerHTML=[['مبيعات اليوم',m(k.today)],['فواتير اليوم',k.todayN],['مبيعات هالشهر',m(k.month)],['ربح هالشهر',m(k.profit)],['قيمة المخزون',m(k.stockCost)],['أصناف قربت تخلص',k.low],['ديون العملاء',m(k.cust)],['المستحق للموردين',m(k.sup)]].map(([a,b])=>`<div class="stat"><small>${a}</small><strong class="num">${b}</strong></div>`).join('');
+  const mx=Math.max(...D.days.map(d=>d.v),1);$('#days').innerHTML=D.days.map(d=>`<div><span style="width:84px;flex:none;white-space:nowrap">${esc(new Date(d.d+'T12:00').toLocaleDateString('ar-OM',{weekday:'short',day:'numeric'}))}</span><i style="width:${Math.max(1,d.v/mx*60)}%"></i><span class="num">${m(d.v)}</span></div>`).join('');
+  $('#lowT').innerHTML=D.lowList.map(p=>`<tr><td>${esc(p.n)}</td><td class="n num low">${p.s}</td></tr>`).join('')||'<tr><td>كل الأصناف متوفرة</td></tr>';
+  const st=()=>{const q=$('#q').value.trim();$('#stockT').innerHTML=D.stock.filter(p=>!q||p.n.includes(q)||String(p.b||'').includes(q)).map(p=>`<tr><td>${esc(p.n)}</td><td class="n num ${p.s<=p.mn?'low':''}">${p.s}</td><td class="n num">${m(p.p)}</td></tr>`).join('')};st();$('#q').oninput=st;
+  $('#topT').innerHTML=D.top.map(t=>`<tr><td>${esc(t.n)}</td><td class="n num">${t.q}</td><td class="n num">${m(t.v)}</td><td class="n num">${m(t.pr)}</td></tr>`).join('')||'<tr><td>ما في مبيعات</td></tr>';
+  const row=(a,b)=>`<tr><td>${a}</td><td class="n num">${b}</td></tr>`;const p=D.pl;
+  $('#plT').innerHTML=row('المبيعات (بدون الضريبة)',m(p.sales))+row('تكلفة البضاعة','− '+m(p.cogs))+row('المصروفات','− '+m(p.exp))+row('خسائر المخزون','− '+m(p.loss))+row('<b>صافي الربح</b>','<b>'+m(p.net)+'</b>');
+  $('#custT').innerHTML=D.cust.map(c=>row(esc(c.n),m(c.b))).join('')||row('ما في ديون','');
+  $('#supT').innerHTML=D.sup.map(c=>row(esc(c.n),m(c.b))).join('')||row('ما في مستحقات','');
+  $('#shT').innerHTML=D.shifts.map(s=>row(esc(s.u)+' · '+esc(new Date(s.to).toLocaleString('ar-OM',{dateStyle:'short',timeStyle:'short'})),m(s.t))).join('')||row('ما في إغلاقات','');
+  $('#foot').textContent=D.live?'يتحدث تلقائياً لما يكون كمبيوتر المحل متصل بالإنترنت':'هذا تقرير محفوظ وقت إرساله';
+}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.v').forEach(v=>v.classList.toggle('on',v.id==='t-'+b.dataset.t))};
+async function tryLoad(sid,pin){try{$('#err').textContent='جاري التحميل…';D=await load(sid,pin);D.live=true;render();try{localStorage.setItem('mz_owner',JSON.stringify({sid,pin}))}catch(_){} }catch(e){$('#err').textContent=e.message}}
+if(D){render()}else{
+  $('#login').style.display='block';const h=location.hash.slice(1);if(h)$('#sid').value=decodeURIComponent(h);
+  let sv=null;try{sv=JSON.parse(localStorage.getItem('mz_owner')||'null')}catch(_){}
+  if(sv&&(!h||sv.sid===h)){$('#sid').value=sv.sid;tryLoad(sv.sid,sv.pin);setInterval(()=>tryLoad(sv.sid,sv.pin),120000)}
+  $('#go').onclick=()=>tryLoad($('#sid').value.trim(),$('#pin').value.trim());
+}
+}
+</script></body></html>
