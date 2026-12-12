@@ -1,18 +1,18 @@
 {
- "version": "1.5.2",
- "notes": "وحدات التعبئة: الصنف يتباع بالحبة أو بالكيس/الكرتون، ولكل تعبئة سعرها وباركودها، والشراء بالكيس أو الكرتون.",
+ "version": "1.5.3",
+ "notes": "إصلاح: ما تنطبع فاتورة فاضية لو انضغط Enter مرتين، وتقليل الورق الفاضي في الطباعة.",
  "files": {
   "x64": {
-   "name": "Mizan-Setup-1.5.2.exe",
-   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-1.5.2.exe",
-   "size": 83919609,
-   "sha": "7377e24afa551b36cefa7af30989ce73d81109643fd7c24cdd142bc4e5bf50b3"
+   "name": "Mizan-Setup-1.5.3.exe",
+   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-1.5.3.exe",
+   "size": 83907108,
+   "sha": "bf38f3994fd8d7e5dbf099179ce43376f04f6621408c055c27a1e6e2a90eefa1"
   },
   "Win7": {
-   "name": "Mizan-Setup-Win7-1.5.2.exe",
-   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-Win7-1.5.2.exe",
-   "size": 68394866,
-   "sha": "bfc60a20ffb8cb0510d04c6eb45a6bf19d0b6692ed26477dbb56abae68432b83"
+   "name": "Mizan-Setup-Win7-1.5.3.exe",
+   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-Win7-1.5.3.exe",
+   "size": 68379853,
+   "sha": "6e8d8e6e5411aaf2df45641763b7c5fe4068c2fcf29ba32672d186b494581693"
   }
  }
 }
