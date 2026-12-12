@@ -1,18 +1,18 @@
 {
- "version": "1.5.4",
- "notes": "إصلاح طباعة الفاتورة (كانت تطلع ورقة فاضية).",
+ "version": "1.5.5",
+ "notes": "طباعة مباشرة لطابعة الكاشير (بدون تعريف ويندوز) مع قص الورق تلقائياً.",
  "files": {
   "x64": {
-   "name": "Mizan-Setup-1.5.4.exe",
-   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-1.5.4.exe",
-   "size": 83910386,
-   "sha": "b6843324762d9067da66c926070ff84fe062c183a71088129e624f51beb4adcb"
+   "name": "Mizan-Setup-1.5.5.exe",
+   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-1.5.5.exe",
+   "size": 83909470,
+   "sha": "23e90545652f3b028db676f1b03d8941561f4366ee4aca8f42fe98c7dcf9a0f4"
   },
   "Win7": {
-   "name": "Mizan-Setup-Win7-1.5.4.exe",
-   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-Win7-1.5.4.exe",
-   "size": 68385669,
-   "sha": "7b442f1d2e492a202aea576a0cc4327404d394e2811ec4ab4c0e13c0068aebb8"
+   "name": "Mizan-Setup-Win7-1.5.5.exe",
+   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-Win7-1.5.5.exe",
+   "size": 68396605,
+   "sha": "d27745eb76304ded9e92431aba63da23793bb0ffde575e5a87f10fb4290f9927"
   }
  }
 }
