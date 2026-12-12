@@ -1,18 +1,18 @@
 {
- "version": "1.4.2",
- "notes": "استرجاع الدخول إذا نسيت اسم المستخدم أو الرقم السري، سندات صرف للموردين، إحصائيات المخزون.",
+ "version": "1.5.0",
+ "notes": "رقم التواصل في شاشة الدخول، وتقرير لصاحب المحل يفتحه من التلفون (المبيعات والأرباح والمخزون والديون).",
  "files": {
   "x64": {
-   "name": "Mizan-Setup-1.4.2.exe",
-   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-1.4.2.exe",
-   "size": 83879539,
-   "sha": "ae719c664307197a0c9ef39a79db08a40ede5a2ebc950ce52caf3aebbb45e4a4"
+   "name": "Mizan-Setup-1.5.0.exe",
+   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-1.5.0.exe",
+   "size": 83934225,
+   "sha": "977675dfae8ceedaa041df9d6544b758ab9ca23eefcec5cc6b17f6159f9458c7"
   },
   "Win7": {
-   "name": "Mizan-Setup-Win7-1.4.2.exe",
-   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-Win7-1.4.2.exe",
-   "size": 68364671,
-   "sha": "a8a048282f0162ac59478f2148a4174e8730ca03e66bd679a97451425431c481"
+   "name": "Mizan-Setup-Win7-1.5.0.exe",
+   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/Mizan-Setup-Win7-1.5.0.exe",
+   "size": 68384096,
+   "sha": "1c83d82de9bec08558677315ef4216c2b868a5515b1e58e35e8e9d7278982f59"
   }
  }
 }
