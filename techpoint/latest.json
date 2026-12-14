@@ -1,0 +1,18 @@
+{
+ "version": "1.0.0",
+ "notes": "أول إصدار من تك بوينت.",
+ "files": {
+  "x64": {
+   "name": "TechPoint-Setup-1.0.0.exe",
+   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/techpoint/TechPoint-Setup-1.0.0.exe",
+   "size": 83999099,
+   "sha": "c126ed1d98479c64a37a611ebbb94a4c80643e15f79cbf63b3c5ee1e8f6874fc"
+  },
+  "Win7": {
+   "name": "TechPoint-Setup-Win7-1.0.0.exe",
+   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/techpoint/TechPoint-Setup-Win7-1.0.0.exe",
+   "size": 68473462,
+   "sha": "fa370c1eb045826b321b2243e2777f77386abd466b5873ad0f896bde5faaa75d"
+  }
+ }
+}
