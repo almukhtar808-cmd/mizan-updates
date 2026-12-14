@@ -1,18 +1,18 @@
 {
- "version": "1.0.1",
- "notes": "إصلاح الألوان على ويندوز 7.",
+ "version": "1.0.2",
+ "notes": "إذا الزبون دفع أقل من المبلغ، يطلع المتبقي وينسجل عليه آجل.",
  "files": {
   "x64": {
-   "name": "TechPoint-Setup-1.0.1.exe",
-   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/techpoint/TechPoint-Setup-1.0.1.exe",
-   "size": 84016989,
-   "sha": "72c54a266aafd62e2acc3db7192b1e510d129f084d782191841ce44abf22b15f"
+   "name": "TechPoint-Setup-1.0.2.exe",
+   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/techpoint/TechPoint-Setup-1.0.2.exe",
+   "size": 83981072,
+   "sha": "f29d50e5652136c403ba3a3370356be33f61a12ad6cdf17dfb62346798357944"
   },
   "Win7": {
-   "name": "TechPoint-Setup-Win7-1.0.1.exe",
-   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/techpoint/TechPoint-Setup-Win7-1.0.1.exe",
-   "size": 68464665,
-   "sha": "838b5ac159fa88ba80988c02e8ad407f8264b446d22ff290a008929078540860"
+   "name": "TechPoint-Setup-Win7-1.0.2.exe",
+   "url": "https://raw.githubusercontent.com/almukhtar808-cmd/mizan-updates/main/techpoint/TechPoint-Setup-Win7-1.0.2.exe",
+   "size": 68461443,
+   "sha": "f34c122a2f912bc2618febe1ba33d398892f4151d4427f13d4c37371405e5bd4"
   }
  }
 }
